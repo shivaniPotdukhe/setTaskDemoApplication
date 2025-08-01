@@ -1,0 +1,20 @@
+<app-header/>
+<main>
+    <ul>
+        <!-- @for(user of users; track user.id){ -->
+            <li *ngFor="let user of users">
+                <app-user [users]="user" [selected]="selectedUserId === user.id" (select)="onSelectUSer($event)"/>
+            </li>
+        <!-- } -->
+    </ul>
+
+    <!-- @if (selectUserDetails) { -->
+        <app-tasks *ngIf="selectUserDetails; else fallback" [userName]="selectUserDetails.name" [userId]="selectUserDetails.id"/>
+    <!-- } @else { -->
+      <ng-template #fallback>
+        <p id="fallback"> Please Select a user to see their names </p>
+      </ng-template>
+    <!-- } -->
+    
+        
+</main>

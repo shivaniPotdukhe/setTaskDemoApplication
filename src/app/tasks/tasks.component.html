@@ -1,0 +1,20 @@
+@if (isStartTask) {
+    <app-new-task [userId]="userId" (onCancledClicked)="onCancelingTask()"/>
+}
+
+<section>
+    <header>
+        <h2>{{userName}}'s Tasks</h2>
+        <menu>
+            <button (click)="onStartAddingTask()"> Add Tasks</button>
+        </menu>
+    </header>
+    <ul>
+        @for (task of selectedUserTask; track task.id) {
+            <li>
+                <app-task [task]="task"/>
+            </li>
+        }
+    </ul>
+    
+</section>
